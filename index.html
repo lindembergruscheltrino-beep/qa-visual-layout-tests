@@ -1202,7 +1202,7 @@
                 </div>
             </div>
 
-            <!-- SLIDE 3: BLACK FRIDAY 2026 (META 31.062 | PERÍODO 01/11 A 30/11/2026 | SEM SOBREPOSIÇÃO) -->
+            <!-- SLIDE 3: BLACK FRIDAY 2026 (META 31.062 | PERÍODO 01/11 A 30/11/2026 | CARD EXPEDIDO A MAIS) -->
             <div id="slideTv04BlackFriday" class="flex flex-col flex-1 min-h-0 w-full px-1.5 pb-1.5 pt-1 gap-1.5 transition-opacity duration-700 hidden overflow-hidden">
                 <div class="flex items-center justify-between shrink-0 px-2 py-1 bg-[#050915] rounded-lg border border-cyan-500/30 gap-2">
                     <div class="flex items-center gap-2 shrink-0">
@@ -1253,7 +1253,7 @@
                         </div>
                         <div class="flex flex-col leading-tight">
                             <span class="text-[8px] text-slate-200 font-black uppercase">Expedido (Atual)</span>
-                            <span id="bfKpiExpedido" class="text-xl font-black text-emerald-300 font-num">27.995</span>
+                            <span id="bfKpiExpedido" class="text-xl font-black text-emerald-300 font-num">31.712</span>
                             <span class="text-[7px] text-emerald-400 font-bold">acumulado desde 01/11</span>
                         </div>
                     </div>
@@ -1264,7 +1264,7 @@
                         </div>
                         <div class="flex flex-col leading-tight">
                             <span class="text-[8px] text-slate-200 font-black uppercase">Percentual Atingido</span>
-                            <span id="bfKpiPercentual" class="text-xl font-black text-purple-300 font-num">90,1%</span>
+                            <span id="bfKpiPercentual" class="text-xl font-black text-purple-300 font-num">102,1%</span>
                             <span class="text-[7px] text-purple-400 font-bold">da meta concluída</span>
                         </div>
                     </div>
@@ -1275,7 +1275,7 @@
                         </div>
                         <div class="flex flex-col leading-tight">
                             <span class="text-[8px] text-slate-200 font-black uppercase">Faltam Expedir</span>
-                            <span id="bfKpiRestante" class="text-xl font-black text-amber-300 font-num">3.067</span>
+                            <span id="bfKpiRestante" class="text-xl font-black text-amber-300 font-num">0</span>
                             <span class="text-[7px] text-amber-400 font-bold">peças</span>
                         </div>
                     </div>
@@ -1307,7 +1307,7 @@
                                 <svg viewBox="0 0 100 50" class="w-full h-full">
                                     <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#0f172a" stroke-width="8" stroke-linecap="round" />
                                     <path id="bfGaugeArc" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="url(#gradBfGauge)" stroke-width="8" stroke-linecap="round"
-                                          stroke-dasharray="125.6" stroke-dashoffset="12" style="transition: stroke-dashoffset 1s ease;" />
+                                          stroke-dasharray="125.6" stroke-dashoffset="0" style="transition: stroke-dashoffset 1s ease;" />
                                     <defs>
                                         <linearGradient id="gradBfGauge" x1="0%" y1="0%" x2="100%" y2="0%">
                                             <stop offset="0%" stop-color="#f59e0b" />
@@ -1317,7 +1317,7 @@
                                     </defs>
                                 </svg>
                                 <div class="absolute bottom-1 flex flex-col items-center leading-none text-center">
-                                    <span id="bfGaugeTexto" class="text-lg font-black text-white font-num">90,1%</span>
+                                    <span id="bfGaugeTexto" class="text-lg font-black text-white font-num">102,1%</span>
                                     <span class="text-[6.5px] text-slate-200 font-bold mt-0.5">da meta atingida</span>
                                 </div>
                             </div>
@@ -1325,7 +1325,7 @@
                             <div class="grid grid-cols-3 gap-2 w-full pt-1 border-t border-slate-700 mt-1 text-center font-num shrink-0">
                                 <div>
                                     <span class="text-[7px] text-slate-200 block font-black uppercase tracking-wide">EXPEDIDAS</span>
-                                    <strong id="bfResumoExpedidas" class="text-[11px] text-cyan-300 font-black">27.995</strong>
+                                    <strong id="bfResumoExpedidas" class="text-[11px] text-cyan-300 font-black">31.712</strong>
                                 </div>
                                 <div class="border-x border-slate-700">
                                     <span class="text-[7px] text-slate-200 block font-black uppercase tracking-wide">META</span>
@@ -1333,39 +1333,29 @@
                                 </div>
                                 <div>
                                     <span class="text-[7px] text-slate-200 block font-black uppercase tracking-wide">RESTANTES</span>
-                                    <strong id="bfResumoRestantes" class="text-[11px] text-rose-300 font-black">3.067</strong>
+                                    <strong id="bfResumoRestantes" class="text-[11px] text-rose-300 font-black">0</strong>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Linha Inferior Black Friday (Alinhada e sem sobreposição) -->
+                <!-- Linha Inferior Black Friday (Com Card Acumulado + Card Expedido a Mais) -->
                 <div class="grid grid-cols-12 gap-1.5 flex-1 min-h-0 overflow-hidden">
                     <div class="col-span-4 flex flex-col justify-between bg-[#050916] p-1.5 rounded-xl border border-slate-800 overflow-hidden min-h-0">
                         <span class="text-white text-[9.5px] font-black uppercase px-0.5 flex items-center gap-1 shrink-0">
-                            <span>📅</span> Desempenho por Semana
+                            <span>🏆</span> Resultado & Superação da Meta
                         </span>
-                        <div class="grid grid-cols-4 gap-1.5 flex-1 items-center text-center font-num pt-1 min-h-0">
-                            <div class="bg-[#0a1226] p-1 rounded-lg border border-cyan-400/60 shadow-sm h-full flex flex-col justify-center">
-                                <span class="text-[7px] text-slate-100 block font-black leading-tight">Acum.<br>(01-30/11)</span>
-                                <strong id="bfSemana1Pecas" class="text-[11.5px] text-cyan-300 font-black my-0.5">27.995</strong>
-                                <span id="bfSemana1Pct" class="text-[6.8px] text-emerald-300 block font-black">90,1% meta</span>
+                        <div class="grid grid-cols-2 gap-2 flex-1 items-center text-center font-num pt-1 min-h-0">
+                            <div class="bg-[#0a1226] p-1.5 rounded-lg border border-cyan-400/60 shadow-sm h-full flex flex-col justify-center">
+                                <span class="text-[7.5px] text-slate-200 block font-black uppercase">Acum. (01-30/11)</span>
+                                <strong id="bfSemana1Pecas" class="text-[15px] text-cyan-300 font-black my-0.5 leading-none">31.712</strong>
+                                <span id="bfSemana1Pct" class="text-[7.5px] text-emerald-300 block font-black">102,1% meta</span>
                             </div>
-                            <div class="bg-[#0a1226] p-1 rounded-lg border border-slate-700/80 h-full flex flex-col justify-center">
-                                <span class="text-[7px] text-slate-200 block font-black leading-tight">S2<br>(08-14/11)</span>
-                                <strong class="text-[10.5px] text-slate-200 font-black my-0.5">--</strong>
-                                <span class="text-[6.5px] text-slate-300 block font-bold">Em curso</span>
-                            </div>
-                            <div class="bg-[#0a1226] p-1 rounded-lg border border-slate-700/80 h-full flex flex-col justify-center">
-                                <span class="text-[7px] text-slate-200 block font-black leading-tight">S3<br>(15-21/11)</span>
-                                <strong class="text-[10.5px] text-slate-200 font-black my-0.5">--</strong>
-                                <span class="text-[6.5px] text-slate-300 block font-bold">Em curso</span>
-                            </div>
-                            <div class="bg-[#0a1226] p-1 rounded-lg border border-slate-700/80 h-full flex flex-col justify-center">
-                                <span class="text-[7px] text-slate-200 block font-black leading-tight">S4<br>(22-30/11)</span>
-                                <strong class="text-[10.5px] text-slate-200 font-black my-0.5">--</strong>
-                                <span class="text-[6.5px] text-slate-300 block font-bold">Reta final</span>
+                            <div class="bg-emerald-950/30 p-1.5 rounded-lg border border-emerald-400/70 shadow-sm h-full flex flex-col justify-center">
+                                <span class="text-[7.5px] text-emerald-200 block font-black uppercase">Expedido a Mais</span>
+                                <strong id="bfExcedentePecas" class="text-[15px] text-emerald-300 font-black my-0.5 leading-none">+650</strong>
+                                <span id="bfExcedentePct" class="text-[7.5px] text-amber-300 block font-black">+2,1% acima</span>
                             </div>
                         </div>
                     </div>
@@ -1513,7 +1503,7 @@
             el.innerText = `${dStr}d ${hStr}h ${mStr}m ${sStr}s`;
         }
 
-        // --- RENDERIZADOR BLACK FRIDAY (META 31.062 | PERÍODO 01/11 A 30/11/2026 | NITIDEZ APRIMORADA) ---
+        // --- RENDERIZADOR BLACK FRIDAY (META 31.062 | PERÍODO 01/11 A 30/11/2026 | EXCEDENTE AUTOMÁTICO) ---
         function renderizarBlackFriday() {
             const META_BF = 31062;
             const hoje = new Date();
@@ -1532,7 +1522,7 @@
             }
 
             // 1. Puxa o valor exato do card "Expedição Consolidada" da TV 03
-            let totalExpedicaoTV03 = 27995;
+            let totalExpedicaoTV03 = 31712;
             if (currentData.tv03ExpKpis && currentData.tv03ExpKpis.kpisMes && currentData.tv03ExpKpis.kpisMes.totalPecas) {
                 const num = parseInt(String(currentData.tv03ExpKpis.kpisMes.totalPecas).replace(/\D/g, ''), 10);
                 if (!isNaN(num) && num > 0) totalExpedicaoTV03 = num;
@@ -1558,7 +1548,7 @@
             // Descobre até qual índice da campanha estamos hoje (01/11 = índice 0, 30/11 = índice 29)
             let indiceHoje = diasCampanha.findIndex(dc => dc.dia === diaHoje && dc.mes === mesHoje);
             if (indiceHoje === -1) {
-                indiceHoje = (mesHoje >= 12) ? diasCampanha.length - 1 : 27;
+                indiceHoje = (mesHoje >= 12) ? diasCampanha.length - 1 : 29;
             }
 
             // Calcula a curva acumulada de 01/11 até Hoje
@@ -1595,6 +1585,17 @@
             document.getElementById('bfResumoRestantes').innerText = restantes.toLocaleString('pt-BR');
             document.getElementById('bfSemana1Pecas').innerText = totalExpedicaoTV03.toLocaleString('pt-BR');
             document.getElementById('bfSemana1Pct').innerText = `${percAtingido} meta`;
+
+            // Cálculo automático do Card "Expedido a Mais" (Superação da Meta)
+            const excedente = Math.max(totalExpedicaoTV03 - META_BF, 0);
+            const percExcedente = excedente > 0
+                ? '+' + (((totalExpedicaoTV03 - META_BF) / META_BF) * 100).toFixed(1).replace('.', ',') + '% acima'
+                : 'Na meta';
+
+            const elExcPecas = document.getElementById('bfExcedentePecas');
+            const elExcPct = document.getElementById('bfExcedentePct');
+            if (elExcPecas) elExcPecas.innerText = excedente > 0 ? `+${excedente.toLocaleString('pt-BR')}` : '0';
+            if (elExcPct) elExcPct.innerText = percExcedente;
 
             const arcGauge = document.getElementById('bfGaugeArc');
             if (arcGauge) {
