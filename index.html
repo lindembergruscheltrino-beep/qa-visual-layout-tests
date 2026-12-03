@@ -1638,12 +1638,18 @@
             const H = 140;
             const padL = 20;
             const padR = 15;
-            const padT = 20;
+            const padT = 22;
             const padB = 22;
             const plotW = W - padL - padR;
             const plotH = H - padT - padB;
 
-            const maxEscalaY = 12;
+            // Escala dinâmica: acompanha automaticamente o maior mês do ano (ex.: Nov/Dez)
+            let maxValReal = 10;
+            meses.forEach(m => {
+                maxValReal = Math.max(maxValReal, m.atos || 0, m.cond || 0, m.quase || 0);
+            });
+            const maxEscalaY = Math.ceil(maxValReal * 1.18);
+
             const n = meses.length;
             const stepX = plotW / n;
             const barW = 5;
@@ -1655,20 +1661,20 @@
                 const centerX = padL + (idx * stepX) + (stepX / 2);
                 
                 if (m.atos > 0) {
-                    const hAtos = (m.atos / maxEscalaY) * plotH;
+                    const hAtos = Math.max((m.atos / maxEscalaY) * plotH, 3);
                     const yAtos = padT + plotH - hAtos;
                     barsSvg += `<rect x="${(centerX + 0.5).toFixed(1)}" y="${yAtos.toFixed(1)}" width="${barW}" height="${hAtos.toFixed(1)}" rx="2" fill="#a855f7" />
                                 <text x="${(centerX + 3).toFixed(1)}" y="${(yAtos - 3).toFixed(1)}" fill="#ffffff" font-size="7.5" font-family="Consolas, monospace" font-weight="900" text-anchor="middle">${m.atos}</text>`;
                 }
                 if (m.cond > 0) {
-                    const hCond = (m.cond / maxEscalaY) * plotH;
+                    const hCond = Math.max((m.cond / maxEscalaY) * plotH, 3);
                     const yCond = padT + plotH - hCond;
                     barsSvg += `<rect x="${(centerX - barW - 0.5).toFixed(1)}" y="${yCond.toFixed(1)}" width="${barW}" height="${hCond.toFixed(1)}" rx="2" fill="#f59e0b" />
                                 <text x="${(centerX - barW / 2 - 0.5).toFixed(1)}" y="${(yCond - 3).toFixed(1)}" fill="#fde047" font-size="7.5" font-family="Consolas, monospace" font-weight="900" text-anchor="middle">${m.cond}</text>`;
                 }
 
                 if (m.quase > 0) {
-                    const hQuase = (m.quase / maxEscalaY) * plotH;
+                    const hQuase = Math.max((m.quase / maxEscalaY) * plotH, 3);
                     const yQuase = padT + plotH - hQuase;
                     barsSvg += `<circle cx="${centerX.toFixed(1)}" cy="${(yQuase - 4).toFixed(1)}" r="2.5" fill="#f43f5e" />`;
                 }
@@ -1698,7 +1704,9 @@
             const plotW = W - padL - padR;
             const plotH = H - padT - padB;
 
-            const maxQtd = 56;
+            let maxQtd = 1;
+            planos.forEach(p => { if ((p.qtd || 0) > maxQtd) maxQtd = p.qtd; });
+
             const n = planos.length;
             const gap = plotW / n;
             const barW = 16;
