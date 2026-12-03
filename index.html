@@ -1630,62 +1630,152 @@
             atualizarTickerSesmtAutomatico();
         }
 
+        // --- NOVO GRÁFICO DE ÁREAS SUAVES COM CURVAS SPLINE E EFEITO NEON ---
         function renderizarGraficoEvolucaoSesmt(meses) {
             const container = document.getElementById('sesmtGraficoEvolucaoContainer');
             if (!container) return;
 
-            const W = 520;
-            const H = 140;
-            const padL = 20;
-            const padR = 15;
-            const padT = 22;
+            const W = 540;
+            const H = 148;
+            const padL = 22;
+            const padR = 22;
+            const padT = 24;
             const padB = 22;
             const plotW = W - padL - padR;
             const plotH = H - padT - padB;
 
-            // Escala dinâmica: acompanha automaticamente o maior mês do ano (ex.: Nov/Dez)
+            // Escala dinâmica: acompanha automaticamente o maior mês do ano
             let maxValReal = 10;
             meses.forEach(m => {
-                maxValReal = Math.max(maxValReal, m.atos || 0, m.cond || 0, m.quase || 0);
+                maxValReal = Math.max(maxValReal, m.atos || 0, m.cond || 0, m.quase || 0, m.cAf || 0, m.sAf || 0);
             });
             const maxEscalaY = Math.ceil(maxValReal * 1.18);
 
             const n = meses.length;
-            const stepX = plotW / n;
-            const barW = 5;
+            const stepX = n > 1 ? plotW / (n - 1) : plotW;
 
-            let barsSvg = '';
-            let labelsX = '';
+            const ptsAtos = [];
+            const ptsCond = [];
 
             meses.forEach((m, idx) => {
-                const centerX = padL + (idx * stepX) + (stepX / 2);
-                
-                if (m.atos > 0) {
-                    const hAtos = Math.max((m.atos / maxEscalaY) * plotH, 3);
-                    const yAtos = padT + plotH - hAtos;
-                    barsSvg += `<rect x="${(centerX + 0.5).toFixed(1)}" y="${yAtos.toFixed(1)}" width="${barW}" height="${hAtos.toFixed(1)}" rx="2" fill="#a855f7" />
-                                <text x="${(centerX + 3).toFixed(1)}" y="${(yAtos - 3).toFixed(1)}" fill="#ffffff" font-size="7.5" font-family="Consolas, monospace" font-weight="900" text-anchor="middle">${m.atos}</text>`;
+                const x = padL + (idx * stepX);
+                const vAtos = Number(m.atos) || 0;
+                const vCond = Number(m.cond) || 0;
+
+                const yAtos = padT + plotH - ((vAtos / maxEscalaY) * (plotH - 6));
+                const yCond = padT + plotH - ((vCond / maxEscalaY) * (plotH - 6));
+
+                ptsAtos.push({ x, y: yAtos, val: vAtos, mes: m.mes, cAf: m.cAf || 0, sAf: m.sAf || 0, quase: m.quase || 0 });
+                ptsCond.push({ x, y: yCond, val: vCond, mes: m.mes });
+            });
+
+            // Função geradora de curvas suaves (Catmull-Rom Spline)
+            function gerarCurvaSuave(points) {
+                if (points.length === 0) return "";
+                if (points.length === 1) return `M ${points[0].x.toFixed(1)},${points[0].y.toFixed(1)}`;
+                let d = `M ${points[0].x.toFixed(1)},${points[0].y.toFixed(1)}`;
+                for (let i = 0; i < points.length - 1; i++) {
+                    const p0 = points[i === 0 ? 0 : i - 1];
+                    const p1 = points[i];
+                    const p2 = points[i + 1];
+                    const p3 = points[i + 2] ? points[i + 2] : p2;
+
+                    const cp1x = p1.x + (p2.x - p0.x) / 6;
+                    const cp1y = p1.y + (p2.y - p0.y) / 6;
+                    const cp2x = p2.x - (p3.x - p1.x) / 6;
+                    const cp2y = p2.y - (p3.y - p1.y) / 6;
+
+                    d += ` C ${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
                 }
-                if (m.cond > 0) {
-                    const hCond = Math.max((m.cond / maxEscalaY) * plotH, 3);
-                    const yCond = padT + plotH - hCond;
-                    barsSvg += `<rect x="${(centerX - barW - 0.5).toFixed(1)}" y="${yCond.toFixed(1)}" width="${barW}" height="${hCond.toFixed(1)}" rx="2" fill="#f59e0b" />
-                                <text x="${(centerX - barW / 2 - 0.5).toFixed(1)}" y="${(yCond - 3).toFixed(1)}" fill="#fde047" font-size="7.5" font-family="Consolas, monospace" font-weight="900" text-anchor="middle">${m.cond}</text>`;
+                return d;
+            }
+
+            const pathAtos = gerarCurvaSuave(ptsAtos);
+            const areaAtos = `${pathAtos} L ${ptsAtos[n - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} L ${ptsAtos[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+
+            const pathCond = gerarCurvaSuave(ptsCond);
+            const areaCond = `${pathCond} L ${ptsCond[n - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} L ${ptsCond[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+
+            let pontosSvg = '';
+            let labelsX = '';
+
+            ptsAtos.forEach((pA, idx) => {
+                const pC = ptsCond[idx];
+
+                // Evita sobreposição de números quando as duas linhas ficam muito próximas
+                const diffY = Math.abs(pA.y - pC.y);
+                const atosAcima = pA.val >= pC.val;
+
+                const offsetAtos = atosAcima ? -7 : (diffY < 14 ? 13 : -7);
+                const offsetCond = !atosAcima ? -7 : (diffY < 14 ? 13 : -7);
+
+                // Ponto e rótulo de Condições Inseguras (Âmbar/Laranja)
+                pontosSvg += `
+                    <circle cx="${pC.x.toFixed(1)}" cy="${pC.y.toFixed(1)}" r="3.4" fill="#f59e0b" stroke="#050916" stroke-width="1.2" />
+                    <text x="${pC.x.toFixed(1)}" y="${(pC.y + offsetCond).toFixed(1)}" fill="#fef3c7" font-size="8" font-family="Consolas, monospace" font-weight="900" text-anchor="middle">${pC.val}</text>
+                `;
+
+                // Ponto e rótulo de Atos Inseguros (Roxo Neon)
+                pontosSvg += `
+                    <circle cx="${pA.x.toFixed(1)}" cy="${pA.y.toFixed(1)}" r="3.6" fill="#a855f7" stroke="#f3e8ff" stroke-width="1.2" />
+                    <text x="${pA.x.toFixed(1)}" y="${(pA.y + offsetAtos).toFixed(1)}" fill="#ffffff" font-size="8.2" font-family="Consolas, monospace" font-weight="900" text-anchor="middle">${pA.val}</text>
+                `;
+
+                // Indicador discreto de Quase Acidentes / Acidentes se houver
+                if (pA.quase > 0) {
+                    const yQ = padT + plotH - (((pA.quase) / maxEscalaY) * (plotH - 6));
+                    pontosSvg += `<circle cx="${pA.x.toFixed(1)}" cy="${yQ.toFixed(1)}" r="3" fill="#f43f5e" stroke="#ffffff" stroke-width="1" />`;
+                }
+                if (pA.cAf > 0) {
+                    const yCAf = padT + plotH - (((pA.cAf) / maxEscalaY) * (plotH - 6));
+                    pontosSvg += `<circle cx="${pA.x.toFixed(1)}" cy="${yCAf.toFixed(1)}" r="3" fill="#06b6d4" stroke="#ffffff" stroke-width="1" />`;
+                }
+                if (pA.sAf > 0) {
+                    const ySAf = padT + plotH - (((pA.sAf) / maxEscalaY) * (plotH - 6));
+                    pontosSvg += `<circle cx="${pA.x.toFixed(1)}" cy="${ySAf.toFixed(1)}" r="3" fill="#10b981" stroke="#ffffff" stroke-width="1" />`;
                 }
 
-                if (m.quase > 0) {
-                    const hQuase = Math.max((m.quase / maxEscalaY) * plotH, 3);
-                    const yQuase = padT + plotH - hQuase;
-                    barsSvg += `<circle cx="${centerX.toFixed(1)}" cy="${(yQuase - 4).toFixed(1)}" r="2.5" fill="#f43f5e" />`;
-                }
-
-                labelsX += `<text x="${centerX.toFixed(1)}" y="${H - 5}" fill="#cbd5e1" font-size="8" font-family="'Segoe UI', sans-serif" font-weight="bold" text-anchor="middle">${m.mes}</text>`;
+                // Rótulo do Mês no Eixo X
+                labelsX += `
+                    <text x="${pA.x.toFixed(1)}" y="${(H - 5).toFixed(1)}" fill="#cbd5e1" font-size="8.2" font-family="'Segoe UI', sans-serif" font-weight="700" text-anchor="middle">${pA.mes}</text>
+                `;
             });
 
             container.innerHTML = `
-                <svg viewBox="0 0 ${W} ${H}" class="w-full h-full" style="shape-rendering: geometricPrecision;" preserveAspectRatio="none">
-                    <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#334155" stroke-width="1.2" />
-                    ${barsSvg}
+                <svg viewBox="0 0 ${W} ${H}" class="w-full h-full overflow-visible" style="shape-rendering: geometricPrecision;" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="gradAreaSesmtAtos" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#a855f7" stop-opacity="0.38" />
+                            <stop offset="70%" stop-color="#6b21a8" stop-opacity="0.10" />
+                            <stop offset="100%" stop-color="#020617" stop-opacity="0.0" />
+                        </linearGradient>
+                        <linearGradient id="gradAreaSesmtCond" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35" />
+                            <stop offset="70%" stop-color="#b45309" stop-opacity="0.10" />
+                            <stop offset="100%" stop-color="#020617" stop-opacity="0.0" />
+                        </linearGradient>
+                        <filter id="neonGlowSesmt" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="2.2" result="blur" />
+                            <feMerge>
+                                <feMergeNode in="blur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                    </defs>
+
+                    <!-- Linha de Base Horizontal -->
+                    <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#1e293b" stroke-width="1.2" />
+
+                    <!-- Áreas Degradê -->
+                    <path d="${areaAtos}" fill="url(#gradAreaSesmtAtos)" />
+                    <path d="${areaCond}" fill="url(#gradAreaSesmtCond)" />
+
+                    <!-- Linhas Suaves com Brilho Neon -->
+                    <path d="${pathAtos}" fill="none" stroke="#a855f7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#neonGlowSesmt)" />
+                    <path d="${pathCond}" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#neonGlowSesmt)" />
+
+                    <!-- Pontos, Valores e Meses -->
+                    ${pontosSvg}
                     ${labelsX}
                 </svg>
             `;
