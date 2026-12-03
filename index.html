@@ -581,7 +581,7 @@
                             Ocupação por Rua
                         </span>
                         <span id="pcoSubtotaisInfo" class="text-[8px] text-slate-300 font-num">
-                            Mono: 143 | MB: 15
+                            Mono: 65 | MB: 12
                         </span>
                     </div>
                     <div id="pcoRuasGraficoContainer" class="flex-1 flex flex-col justify-around px-2 py-1 bg-[#02050e] rounded border border-slate-800/80 overflow-hidden">
@@ -2177,16 +2177,15 @@
             if (!track) return;
 
             const dados = (familias && familias.length > 0) ? familias : [
-                { familia: "REFRIGERADOR", estoqueUn: 7723, densidadeUnM2: 4.85 },
-                { familia: "LAVADORA", estoqueUn: 2091, densidadeUnM2: 5.23 },
-                { familia: "FOGÃO", estoqueUn: 893, densidadeUnM2: 2.68 },
-                { familia: "FORNO", estoqueUn: 655, densidadeUnM2: 5.83 },
-                { familia: "FREEZER", estoqueUn: 97, densidadeUnM2: 1.88 },
-                { familia: "FRIGOBAR", estoqueUn: 360, densidadeUnM2: 10.56 },
-                { familia: "SECADORA", estoqueUn: 80, densidadeUnM2: 2.07 },
-                { familia: "CERVEJEIRA", estoqueUn: 75, densidadeUnM2: 3.83 },
-                { familia: "COOKTOP", estoqueUn: 205, densidadeUnM2: 4.50 },
-                { familia: "M.ONDAS", estoqueUn: 200, densidadeUnM2: 3.20 }
+                { familia: "REFRIGERADOR", estoqueUn: 1998, densidadeUnM2: 3.95 },
+                { familia: "FOGÃO", estoqueUn: 731, densidadeUnM2: 2.13 },
+                { familia: "LAVADORA", estoqueUn: 1144, densidadeUnM2: 4.80 },
+                { familia: "FORNO", estoqueUn: 187, densidadeUnM2: 2.43 },
+                { familia: "FREEZER", estoqueUn: 56, densidadeUnM2: 2.93 },
+                { familia: "FRIGOBAR", estoqueUn: 158, densidadeUnM2: 8.85 },
+                { familia: "SECADORA", estoqueUn: 194, densidadeUnM2: 5.02 },
+                { familia: "CERVEJEIRA", estoqueUn: 42, densidadeUnM2: 2.14 },
+                { familia: "Mini Bin", estoqueUn: 1362, densidadeUnM2: 5.82 }
             ];
 
             let itensHtml = '';
@@ -2297,16 +2296,16 @@
             if (!container) return;
 
             const dados = (familias && familias.length > 0) ? familias : [
-                { familia: "REFRIGERADOR", locacoesOcupados: 81, areaOcupadaM2: 1595.24, percentualAreaArmazem: "44,6%" },
-                { familia: "LAVADORA", locacoesOcupados: 25, areaOcupadaM2: 451.77, percentualAreaArmazem: "12,6%" },
-                { familia: "FOGÃO", locacoesOcupados: 24, areaOcupadaM2: 423.65, percentualAreaArmazem: "11,9%" },
-                { familia: "FORNO", locacoesOcupados: 6, areaOcupadaM2: 112.37, percentualAreaArmazem: "3,1%" },
-                { familia: "FREEZER", locacoesOcupados: 2, areaOcupadaM2: 51.50, percentualAreaArmazem: "1,4%" },
-                { familia: "FRIGOBAR", locacoesOcupados: 2, areaOcupadaM2: 34.10, percentualAreaArmazem: "1,0%" },
-                { familia: "SECADORA", locacoesOcupados: 2, areaOcupadaM2: 38.64, percentualAreaArmazem: "1,1%" },
-                { familia: "CERVEJEIRA", locacoesOcupados: 1, areaOcupadaM2: 19.60, percentualAreaArmazem: "0,5%" },
-                { familia: "Mini Bin", locacoesOcupados: 15, areaOcupadaM2: 237.32, percentualAreaArmazem: "6,6%" },
-                { familia: "Disponível (Vazio)", locacoesOcupados: 33, areaOcupadaM2: 610.31, percentualAreaArmazem: "17,1%" }
+                { familia: "REFRIGERADOR", locacoesOcupados: 24, areaOcupadaM2: 505.78, percentualAreaArmazem: "23,6%" },
+                { familia: "FOGÃO", locacoesOcupados: 19, areaOcupadaM2: 343.08, percentualAreaArmazem: "16,0%" },
+                { familia: "LAVADORA", locacoesOcupados: 13, areaOcupadaM2: 238.44, percentualAreaArmazem: "11,1%" },
+                { familia: "FORNO", locacoesOcupados: 4, areaOcupadaM2: 77.10, percentualAreaArmazem: "3,6%" },
+                { familia: "FREEZER", locacoesOcupados: 1, areaOcupadaM2: 19.12, percentualAreaArmazem: "0,9%" },
+                { familia: "FRIGOBAR", locacoesOcupados: 1, areaOcupadaM2: 17.85, percentualAreaArmazem: "0,8%" },
+                { familia: "SECADORA", locacoesOcupados: 2, areaOcupadaM2: 38.64, percentualAreaArmazem: "1,8%" },
+                { familia: "CERVEJEIRA", locacoesOcupados: 1, areaOcupadaM2: 19.60, percentualAreaArmazem: "0,9%" },
+                { familia: "Mini Bin", locacoesOcupados: 12, areaOcupadaM2: 234.07, percentualAreaArmazem: "10,9%" },
+                { familia: "Disponível (Vazio)", locacoesOcupados: 33, areaOcupadaM2: 649.42, percentualAreaArmazem: "30,3%" }
             ];
 
             let maxArea = 1;
@@ -2370,6 +2369,10 @@
                     document.getElementById('kpiPcoCapNominal').innerText = formatarMilhar(k.capacidadeNominalUn);
                     document.getElementById('kpiPcoSaldoEstoque').innerText = formatarMilhar(k.saldoEstocadoUn);
                     document.getElementById('kpiPcoMiniBin').innerText = formatarMilhar(k.locacaoMiniBin);
+
+                    if (k.subtotaisTexto && document.getElementById('pcoSubtotaisInfo')) {
+                        document.getElementById('pcoSubtotaisInfo').innerText = k.subtotaisTexto;
+                    }
                 }
 
                 renderizarGraficoRuas(data.ruas);
